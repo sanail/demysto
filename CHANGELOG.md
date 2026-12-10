@@ -2,6 +2,19 @@
 
 What each release brought, newest first.
 
+## 1.3.1 — 2026-12-11
+
+### Models
+
+- Search a Provider's Model catalog in Settings or the Welcome window.
+  The results can be browsed and selected with the keyboard.
+
+### OpenRouter
+
+- Requests appear under Demysto in OpenRouter activity.
+- Demysto asks OpenRouter to turn off Reasoning when the selected Model
+  supports disabling it.
+
 ## 1.3.0 — 2026-10-30
 
 ### Chat
