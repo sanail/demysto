@@ -28,7 +28,7 @@
         inset: 0;
         background: rgb(0 0 0 / 45%);
       }
-      /* The shadow dims everything outside the area. */
+      /* The spread shadow keeps the selected area undimmed. */
       #area {
         box-shadow: 0 0 0 100vmax rgb(0 0 0 / 45%);
         outline: 1px solid white;
@@ -49,6 +49,6 @@
     <div id="dim"></div>
     <div id="area" hidden></div>
     <div id="size" hidden></div>
-    <script type="module" src="/src/overlay/main.ts"></script>
+    <script type="module" src="/overlay/main.ts"></script>
   </body>
 </html>
