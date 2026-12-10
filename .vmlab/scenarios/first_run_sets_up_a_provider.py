@@ -14,7 +14,7 @@ def scenario(g):
     welcome = g.wait_for(text=say(g, "welcome-title"), app=APP, timeout=20)
     g.check("a first run opens the welcome window", welcome["met"], detail=welcome)
     asked = g.wait_for(text=say(g, "welcome-language-title"), app=APP, timeout=10)
-    # The combobox shows its choice as its value, or, on Linux, in its name.
+    # Linux may expose the chosen language in the accessible name.
     boxes = g.find(role="combobox", app=APP)["matches"]
     g.check("the welcome flow starts in the OS's language", asked["met"]
             and any(LANGUAGE_NAMES[language(g)] in (m["value"] or m["name"] or "") for m in boxes), detail=boxes)
@@ -26,20 +26,20 @@ def scenario(g):
     fill(g, say(g, "settings-provider-base-url"), base_url(g))
     fill(g, say(g, "settings-provider-key"), "not-a-key")
     g.click(role="button", text=say(g, "settings-fetch-models"), app=APP)
-    g.wait_for(text="mock-small", role="combobox", app=APP, timeout=15)
+    g.click(role="button", text=say(g, "welcome-provider-model"), app=APP, timeout=15)
+    g.type("large")
+    g.press("enter")
     g.click(role="button", text=say(g, "settings-verify-key"), app=APP, timeout=10)
-    verified = g.wait_for(text=say(g, "settings-provider-answered", model="mock-small"), app=APP, timeout=15)
+    verified = g.wait_for(text=say(g, "settings-provider-answered", model="mock-large"), app=APP, timeout=15)
     g.check("the welcome flow verifies the key against the Provider", verified["met"], detail=verified)
     g.screenshot("provider verified")
     g.click(role="button", text=say(g, "welcome-continue"), app=APP)
 
     pictures = g.wait_for(text=say(g, "welcome-pictures-title"), app=APP, timeout=10)
     g.check("the welcome flow asks which Model sees pictures", pictures["met"], detail=pictures)
-    g.click(text=say(g, "welcome-pictures-same", model="mock-small"), role="radiobutton", app=APP, timeout=10)
+    g.click(text=say(g, "welcome-pictures-same", model="mock-large"), role="radiobutton", app=APP, timeout=10)
     g.click(role="button", text=say(g, "welcome-continue"), app=APP)
 
-    # Accessibility (macOS only), Autostart and the Hotkeys (not on Wayland) lie
-    # between; each goes on by Continue.
     done = say(g, "welcome-done-title")
     hotkeys = False
     for _ in range(4):
@@ -62,16 +62,16 @@ def scenario(g):
 
     settings = g.get(config_file(g, "settings.toml"))
     g.check("the Settings File holds the Provider and its Model",
-            base_url(g) in settings and "mock-small" in settings and "welcomed = true" in settings,
+            base_url(g) in settings and "mock-large" in settings and "welcomed = true" in settings,
             detail=settings)
     g.check("the Model chosen for pictures is the Default Vision Model, marked as seeing",
-            re.search(r'(?m)^default_vision_model\s*=\s*"mock/mock-small"', settings)
-            and re.search(r'id\s*=\s*"mock-small",\s*vision\s*=\s*true', settings), detail=settings)
+            re.search(r'(?m)^default_vision_model\s*=\s*"mock/mock-large"', settings)
+            and re.search(r'id\s*=\s*"mock-large",\s*vision\s*=\s*true', settings), detail=settings)
     g.check("confirming the language the OS gave writes no language",
             not re.search(r"(?m)^language\s*=", settings), detail=settings)
 
     g.tray(tray(g), choose=say(g, "tray-settings"), timeout=10)
-    shown = g.wait_for(text="mock/mock-small", app=APP, timeout=15)
+    shown = g.wait_for(text="mock/mock-large", app=APP, timeout=15)
     g.check("Settings, opened from the tray, shows the Provider's Model without a restart",
             shown["met"], detail=shown)
     g.screenshot("settings")
@@ -82,6 +82,6 @@ def scenario(g):
     again = g.wait_for(text=say(g, "welcome-title"), app=APP, timeout=5)
     g.check("a second launch does not open the welcome window", not again["met"], detail=again)
     g.tray(tray(g), choose=say(g, "tray-settings"), timeout=10)
-    kept = g.wait_for(text="mock/mock-small", app=APP, timeout=15)
+    kept = g.wait_for(text="mock/mock-large", app=APP, timeout=15)
     g.check("Settings, opened from the tray, shows the Provider's Model after a restart",
             kept["met"], detail=kept)

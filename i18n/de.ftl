@@ -1,13 +1,4 @@
-# Demysto's interface in German.
-#
-# Written against `en.ftl`, which is where a message is added first. Every
-# identifier there exists here: the suite reads both files and fails the build
-# over one this catalogue is missing, and over one it holds that English does
-# not.
-#
-# The macOS panes are named as macOS itself names them in German —
-# "Datenschutz & Sicherheit", "Bedienungshilfen" — because a sentence that sends
-# somebody to a pane has to name the one they will actually see.
+# Match the German system labels so users can find the panes.
 
 ## The application itself
 
@@ -19,22 +10,16 @@ tray-update = Auf { $version } aktualisieren…
 tray-settings = Einstellungen…
 tray-quit = Demysto beenden
 
-# macOS only, and only for the key equivalents: `menu` says why the menu bar
-# exists at all and why nothing else is on it.
+# These menu labels are for macOS keyboard equivalents.
 menu-edit = Bearbeiten
 menu-quit = Demysto beenden
 
-# The one thing Demysto raises a notification for: a Run started from an
-# Action's own Hotkey that failed with no window on screen to say so.
 notification-stopped-part-way = Demysto ist mittendrin stehen geblieben
 notification-could-not-answer = Demysto konnte nicht antworten
 notification-screen-not-taken = Demysto konnte den Bildschirmbereich nicht aufnehmen
 
 ## The Actions Demysto comes with
-#
-# Their names and the Parameters they collect, which is what the Palette shows.
-# Their prompt templates stay in `action`, in English, because they are
-# addressed to a Model rather than to a person.
+# Prompts stay in English because they are addressed to Models.
 
 action-explain-name = Erklären
 action-translate-name = Übersetzen
@@ -154,6 +139,8 @@ settings-remove-key = Den Schlüssel aus der Datei entfernen
 
 settings-models = Modelle
 settings-fetch-models = Abrufen
+model-search = Modell suchen
+model-search-no-matches = Keine passenden Modelle
 settings-verify-key = Schlüssel prüfen
 settings-verify-which-model = Mit welchem Modell?
 settings-add-model = Ein Modell hinzufügen
@@ -265,11 +252,6 @@ settings-cancel = Abbrechen
 settings-reset-by-saving = Speichern ohne Änderung stellt die eingebaute Aktion wieder her.
 
 ## The first run
-#
-# The flow a fresh installation is met by, in the order the spec fixes: confirm
-# the language, configure a Provider and prove its key works, walk to the
-# Accessibility permission, answer the login-items question, and finish on the
-# Hotkey (ticket 15).
 
 welcome-title = Willkommen bei Demysto
 welcome-step = Schritt { $at } von { $total }
@@ -316,9 +298,6 @@ update-nothing-found = Nichts zu installieren: suchen Sie zuerst nach Updates.
 autostart-refused = Demysto konnte den Start beim Anmelden nicht ändern: { $detail }
 
 ## What a Capture could not do
-#
-# The Palette and Settings say these; the core reports which one happened and
-# leaves the sentence to whoever is on screen.
 
 capture-clipboard-only = Wayland lässt eine Anwendung nicht in eine andere schreiben, deshalb kann Demysto Ihre Markierung nicht lesen. Kopieren Sie sie mit Ctrl+C und drücken Sie das Tastenkürzel.
 capture-clipboard-unavailable = Die Zwischenablage ist nicht verfügbar: { $detail }
@@ -338,12 +317,7 @@ run-conversation-sealed = Das Bild dieses Chats wird nicht mehr aufbewahrt. Kopi
 run-no-such-action = Es gibt keine Aktion namens „{ $action }“ — sie wurde vielleicht entfernt. Drücken Sie das Tastenkürzel erneut.
 run-nothing-to-retry = Es gibt nichts zu wiederholen. Stellen Sie die Frage erneut.
 
-# The one warning a Conversation carries, said before the Model is asked so that
-# it is on screen while the answer is still being paid for.
-#
-# No plural selector, unlike English and Russian: "Zeichen" is the same word for
-# one and for many, and a selector whose branches read alike is a selector that
-# will one day be edited on one side only.
+# Show this warning before the request so the user can see it while the answer is pending.
 run-large-selection = Diese Auswahl ist { $shown } Zeichen lang, und damit über den { $limit }, auf die { $setting } in { $path } gesetzt ist. Sie wurde ganz gesendet — nichts wurde abgeschnitten — und kostet also, was das kostet.
 
 ## What the settings file could not be made into
@@ -459,10 +433,6 @@ folder-uncreatable = { $path } konnte nicht angelegt werden: { $detail }
 folder-no-file-manager = Demysto konnte keinen Dateimanager öffnen: { $detail }. Der Ordner ist { $path }.
 
 ## The settings file a fresh installation is met by
-#
-# Prose the user reads in their own editor rather than in a window, and
-# translated for the same reason the windows are: it is the first thing a new
-# installation says, and it says it in a file.
 
 settings-file-preamble =
     # Demystos Einstellungen.

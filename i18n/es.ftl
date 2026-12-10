@@ -1,10 +1,3 @@
-# Demysto's interface in Spanish.
-#
-# Written against `en.ftl`, which is where a message is added first. Every
-# identifier there exists here: the suite reads both files and fails the build
-# over one this catalogue is missing, and over one it holds that English does
-# not.
-
 ## The application itself
 
 app-name = Demysto
@@ -15,22 +8,16 @@ tray-update = Actualizar a { $version }…
 tray-settings = Ajustes…
 tray-quit = Salir de Demysto
 
-# macOS only, and only for the key equivalents: `menu` says why the menu bar
-# exists at all and why nothing else is on it.
+# These menu labels are for macOS keyboard equivalents.
 menu-edit = Edición
 menu-quit = Salir de Demysto
 
-# The one thing Demysto raises a notification for: a Run started from an
-# Action's own Hotkey that failed with no window on screen to say so.
 notification-stopped-part-way = Demysto se ha detenido a medio camino
 notification-could-not-answer = Demysto no ha podido responder
 notification-screen-not-taken = Demysto no ha podido capturar el área de la pantalla
 
 ## The Actions Demysto comes with
-#
-# Their names and the Parameters they collect, which is what the Palette shows.
-# Their prompt templates stay in `action`, in English, because they are
-# addressed to a Model rather than to a person.
+# Prompts stay in English because they are addressed to Models.
 
 action-explain-name = Explicar
 action-translate-name = Traducir
@@ -150,6 +137,8 @@ settings-remove-key = Quitar la clave del archivo
 
 settings-models = Modelos
 settings-fetch-models = Consultar
+model-search = Buscar un modelo
+model-search-no-matches = No hay modelos coincidentes
 settings-verify-key = Verificar la clave
 settings-verify-which-model = ¿Con qué modelo?
 settings-add-model = Añadir un modelo
@@ -261,11 +250,6 @@ settings-cancel = Cancelar
 settings-reset-by-saving = Guardar sin cambios devuelve la acción integrada.
 
 ## The first run
-#
-# The flow a fresh installation is met by, in the order the spec fixes: confirm
-# the language, configure a Provider and prove its key works, walk to the
-# Accessibility permission, answer the login-items question, and finish on the
-# Hotkey (ticket 15).
 
 welcome-title = Bienvenido a Demysto
 welcome-step = Paso { $at } de { $total }
@@ -312,9 +296,6 @@ update-nothing-found = No hay nada que instalar: busca actualizaciones primero.
 autostart-refused = Demysto no ha podido cambiar si se inicia al iniciar sesión: { $detail }
 
 ## What a Capture could not do
-#
-# The Palette and Settings say these; the core reports which one happened and
-# leaves the sentence to whoever is on screen.
 
 capture-clipboard-only = Wayland no deja que una aplicación escriba en otra, así que Demysto no puede leer lo que seleccionaste. Cópialo con Ctrl+C y pulsa el atajo.
 capture-clipboard-unavailable = El portapapeles no está disponible: { $detail }
@@ -334,8 +315,7 @@ run-conversation-sealed = La imagen de este chat ya no se conserva. Cópiala y p
 run-no-such-action = No hay ninguna acción llamada «{ $action }»: puede que la hayan quitado. Vuelve a pulsar el atajo.
 run-nothing-to-retry = No hay nada que reintentar. Vuelve a hacer la pregunta.
 
-# The one warning a Conversation carries, said before the Model is asked so that
-# it is on screen while the answer is still being paid for.
+# Show this warning before the request so the user can see it while the answer is pending.
 run-large-selection =
     Esta selección tiene { $shown } { $characters ->
         [one] carácter
@@ -455,10 +435,6 @@ folder-uncreatable = No se ha podido crear { $path }: { $detail }
 folder-no-file-manager = Demysto no ha podido abrir un gestor de archivos: { $detail }. La carpeta es { $path }.
 
 ## The settings file a fresh installation is met by
-#
-# Prose the user reads in their own editor rather than in a window, and
-# translated for the same reason the windows are: it is the first thing a new
-# installation says, and it says it in a file.
 
 settings-file-preamble =
     # Ajustes de Demysto.

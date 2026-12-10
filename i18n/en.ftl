@@ -1,15 +1,3 @@
-# Demysto's interface in English.
-#
-# One catalogue per language, and this one is where a message is written first:
-# the Rust layer and the three windows both read these files, so the tray menu
-# and a notification are never left in a language the rest of the interface is
-# not speaking (ticket 14).
-#
-# Every message here exists in every other catalogue. Nothing enforces that by
-# hand — `i18n::tests` reads these files and fails the build over an identifier
-# one catalogue has and another does not, and over one the sources ask for and
-# no catalogue holds.
-
 ## The application itself
 
 app-name = Demysto
@@ -20,22 +8,16 @@ tray-update = Update to { $version }…
 tray-settings = Settings…
 tray-quit = Quit Demysto
 
-# macOS only, and only for the key equivalents: `menu` says why the menu bar
-# exists at all and why nothing else is on it.
+# These menu labels are for macOS keyboard equivalents.
 menu-edit = Edit
 menu-quit = Quit Demysto
 
-# The one thing Demysto raises a notification for: a Run started from an
-# Action's own Hotkey that failed with no window on screen to say so.
 notification-stopped-part-way = Demysto stopped part-way through
 notification-could-not-answer = Demysto could not answer
 notification-screen-not-taken = Demysto could not take the area of the screen
 
 ## The Actions Demysto comes with
-#
-# Their names and the Parameters they collect, which is what the Palette shows.
-# Their prompt templates stay in `action`, in English, because they are
-# addressed to a Model rather than to a person.
+# Prompts stay in English because they are addressed to Models.
 
 action-explain-name = Explain
 action-translate-name = Translate
@@ -155,6 +137,8 @@ settings-remove-key = Remove the key from the file
 
 settings-models = Models
 settings-fetch-models = Fetch
+model-search = Find a Model
+model-search-no-matches = No matching Models
 settings-verify-key = Verify key
 settings-verify-which-model = On which Model?
 settings-add-model = Add a Model
@@ -266,11 +250,6 @@ settings-cancel = Cancel
 settings-reset-by-saving = Saving with nothing changed puts the built-in back.
 
 ## The first run
-#
-# The flow a fresh installation is met by, in the order the spec fixes: confirm
-# the language, configure a Provider and prove its key works, walk to the
-# Accessibility permission, answer the login-items question, and finish on the
-# Hotkey (ticket 15).
 
 welcome-title = Welcome to Demysto
 welcome-step = Step { $at } of { $total }
@@ -317,9 +296,6 @@ update-nothing-found = Nothing to install: check for updates first.
 autostart-refused = Demysto could not change whether it starts at login: { $detail }
 
 ## What a Capture could not do
-#
-# The Palette and Settings say these; the core reports which one happened and
-# leaves the sentence to whoever is on screen.
 
 capture-clipboard-only = Wayland does not let one application type into another, so Demysto cannot read your selection. Copy it with Ctrl+C, then press the Hotkey.
 capture-clipboard-unavailable = The clipboard is unavailable: { $detail }
@@ -339,8 +315,7 @@ run-conversation-sealed = The picture this chat is about is no longer kept. Copy
 run-no-such-action = There is no Action called "{ $action }" — it may have been removed. Press the Hotkey again.
 run-nothing-to-retry = There is nothing to try again. Ask the question again.
 
-# The one warning a Conversation carries, said before the Model is asked so that
-# it is on screen while the answer is still being paid for.
+# Show this warning before the request so the user can see it while the answer is pending.
 run-large-selection =
     This Selection is { $shown } { $characters ->
         [one] character
@@ -459,10 +434,6 @@ folder-uncreatable = { $path } could not be created: { $detail }
 folder-no-file-manager = Demysto could not open a file manager: { $detail }. The folder is { $path }.
 
 ## The settings file a fresh installation is met by
-#
-# Prose the user reads in their own editor rather than in a window, and
-# translated for the same reason the windows are: it is the first thing a new
-# installation says, and it says it in a file.
 
 settings-file-preamble =
     # Demysto's settings.
